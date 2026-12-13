@@ -1,0 +1,21 @@
+Sequences in cytb.fasta, and where they came from
+=================================================
+
+Downloaded from NCBI Nucleotide on 2026-12-13 with Bio.Entrez (db=nuccore),
+top hit per species for: cytochrome b[Title] AND "<species>"[Organism] AND 1100:1200[SLEN]
+Records that were not cytochrome b, or that were predicted/pseudogene, were skipped.
+
+label	accession	length	source
+Homo_sapiens	KP961141	1132 bp	Homo_sapiens KP961141 cytochrome b (cytb) mitochondrion
+Pan_troglodytes	X93338	1140 bp	Pan_troglodytes X93338 cytochrome b (cytb) mitochondrion
+Pongo_abelii	U38274	1140 bp	Pongo_abelii U38274 cytochrome b (cytb) mitochondrion
+Macaca_mulatta	U38272	1140 bp	Macaca_mulatta U38272 cytochrome b (cytb) mitochondrion
+Mus_musculus	PZ953904	1144 bp	Mus_musculus PZ953904 cytochrome b (cytb) mitochondrion
+Rattus_norvegicus	OR334639	1143 bp	Rattus_norvegicus OR334639 cytochrome b (cytb) mitochondrion
+Bos_taurus	PZ953895	1140 bp	Bos_taurus PZ953895 cytochrome b (cytb) mitochondrion
+Sus_scrofa	PZ953896	1140 bp	Sus_scrofa PZ953896 cytochrome b (cytb) mitochondrion
+Canis_lupus	EF689057	1140 bp	Canis_lupus EF689057 cytochrome b (cytb) mitochondrion
+Felis_catus	LC819150	1120 bp	Felis_catus LC819150 cytochrome b (cytb) mitochondrion
+Equus_caballus	PZ232716	1140 bp	Equus_caballus PZ232716 cytochrome b (cytb) mitochondrion
+Oryctolagus_cuniculus	PZ953898	1140 bp	Oryctolagus_cuniculus PZ953898 cytochrome b (cytb) mitochondrion
+Gallus_gallus	AF354171	1140 bp	Gallus_gallus AF354171 cytochrome b (cytb) mitochondrion
