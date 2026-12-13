@@ -13,8 +13,17 @@ def draw_tree(tree, path, title=None):
     tips = len(tree.get_terminals())
     figure = plt.figure(figsize=(9, max(3.0, 0.32 * tips)))
     axes = figure.add_subplot(1, 1, 1)
-    draw(tree, axes=axes, do_show=False, show_confidence=False)
+    draw(
+        tree,
+        axes=axes,
+        do_show=False,
+        show_confidence=False,
+        # only tips get a label: the inner node names ("Inner1") mean nothing to a reader
+        label_func=lambda clade: clade.name if clade.is_terminal() else "",
+    )
     axes.set_xlabel("branch length (substitutions per site)")
+    axes.set_yticks([])
+    axes.set_ylabel("")
     if title:
         axes.set_title(title)
     figure.tight_layout()
