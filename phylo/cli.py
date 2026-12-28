@@ -76,8 +76,14 @@ def main(argv=None):
     after = alignment.get_alignment_length()
     print(f"alignment: {len(alignment)} sequences x {after} columns kept ({before - after} gap columns trimmed)")
 
+    if args.bootstrap < 0:
+        raise SystemExit("--bootstrap cannot be negative")
+    if args.bootstrap and args.method != "nj":
+        raise SystemExit("--bootstrap currently supports --method nj only")
     tree = build_tree(alignment, args.method)
     tree.root_at_midpoint()
+    if args.bootstrap:
+        tree = bootstrap_support(alignment, replicates=args.bootstrap, seed=args.seed, tree=tree)
 
     out_dir = os.path.dirname(os.path.abspath(args.out_prefix))
     os.makedirs(out_dir, exist_ok=True)
