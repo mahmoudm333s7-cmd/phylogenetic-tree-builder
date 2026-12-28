@@ -21,7 +21,7 @@ from Bio import Phylo, SeqIO
 from .align import read_alignment, star_alignment, trim_gap_columns
 from .fetch import fetch_accessions, fetch_homologs
 from .render import draw_tree
-from .tree import build_tree, closest_and_farthest_pairs, distance_matrix
+from .tree import build_tree, closest_and_farthest_pairs, distance_matrix\nfrom .bootstrap import bootstrap_support
 
 
 def build_parser():
@@ -37,7 +37,7 @@ def build_parser():
     parser.add_argument("--taxon", default="Mammalia", help="taxon for --gene searches")
     parser.add_argument("--max-records", type=int, default=10, help="how many sequences to fetch")
     parser.add_argument("--email", help="contact email, required by NCBI for downloads")
-    parser.add_argument("--method", default="nj", choices=("nj", "parsimony"), help="tree building method")
+    parser.add_argument("--method", default="nj", choices=("nj", "parsimony"), help="tree building method")\n    parser.add_argument("--bootstrap", type=int, default=0, help="site-bootstrap replicates for branch support (NJ only; 0 disables)")\n    parser.add_argument("--seed", type=int, default=1, help="random seed for reproducible bootstrap resampling")
     parser.add_argument("--out-prefix", default="out/tree", help="prefix for the output files")
     parser.add_argument("--title", help="title drawn on the image")
     parser.add_argument("--write-alignment", action="store_true", help="also save the alignment as FASTA")
@@ -91,7 +91,7 @@ def main(argv=None):
     distances = distance_matrix(alignment)
     closest, farthest = closest_and_farthest_pairs(distances)
     tips = len(tree.get_terminals())
-    print(f"tree: {tips} tips, total branch length {sum(t.branch_length or 0 for t in tree.find_clades()):.4f}")
+    print(f"tree: {tips} tips, total branch length {sum(t.branch_length or 0 for t in tree.find_clades()):.4f}")\n    if args.bootstrap:\n        supports = [c.confidence for c in tree.get_nonterminals() if c.confidence is not None]\n        print(f"bootstrap: {args.bootstrap} replicates; annotated {len(supports)} internal branches (support is not posterior probability)")
     print(f"closest pair:    {closest[1]} / {closest[2]}  distance {closest[0]:.4f}")
     print(f"farthest pair:   {farthest[1]} / {farthest[2]}  distance {farthest[0]:.4f}")
     print(f"wrote {tree_path}")
