@@ -21,7 +21,7 @@ def _internal_splits(tree):
     splits = set()
     for clade in tree.get_nonterminals():
         split = _canonical_split(clade, all_names)
-        if split is not None and len(split) > 1:
+        if split is not None and len(split[0]) > 1:
             splits.add(split)
     return splits
 
