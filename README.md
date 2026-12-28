@@ -119,3 +119,14 @@ a star alignment, the distances are uncorrected p-distances, and there is no
 bootstrap support. For anything you would publish, align with MAFFT or MUSCLE,
 build with IQ-TREE under a model of sequence evolution, and report bootstrap or
 posterior support.
+
+## Bootstrap branch support
+
+For an NJ tree, estimate branch support by resampling alignment columns with replacement:
+
+```bash
+python -m phylo --input data/cytb.fasta --method nj --bootstrap 1000 --seed 7 --out-prefix out/cytb
+```
+
+The seed makes the resampling reproducible. The tree's internal branches are annotated with percentages and the CLI reports how many branches were annotated. Bootstrap support measures stability under this resampling procedure; it is not a posterior probability and does not repair alignment error or model misspecification. The current implementation supports bootstrap only with NJ, not maximum parsimony.
+
