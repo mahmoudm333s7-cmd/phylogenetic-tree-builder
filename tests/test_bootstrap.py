@@ -1,17 +1,20 @@
 """Tests for reproducible site-bootstrap branch support."""
 import pytest
-from Bio import AlignIO
-from phylo.align import read_alignment
+from Bio import SeqIO
+from phylo.align import star_alignment, trim_gap_columns
 from phylo.bootstrap import bootstrap_support
+from phylo.tree import neighbour_joining
+
+def _alignment():
+    records = list(SeqIO.parse("data/cytb.fasta", "fasta"))
+    return trim_gap_columns(star_alignment(records))
 
 def test_bootstrap_rejects_nonpositive_replicates():
-    alignment = read_alignment("data/cytb.fasta")
     with pytest.raises(ValueError, match="positive integer"):
-        bootstrap_support(alignment, replicates=0)
+        bootstrap_support(_alignment(), replicates=0)
 
 def test_bootstrap_is_reproducible_and_annotates_internal_branches():
-    alignment = read_alignment("tests/data/small_alignment.fasta") if __import__("pathlib").Path("tests/data/small_alignment.fasta").exists() else read_alignment("data/cytb.fasta")
-    from phylo.tree import neighbour_joining
+    alignment = _alignment()
     tree_a = bootstrap_support(alignment, replicates=8, seed=17, tree=neighbour_joining(alignment))
     tree_b = bootstrap_support(alignment, replicates=8, seed=17, tree=neighbour_joining(alignment))
     supports_a = [c.confidence for c in tree_a.get_nonterminals() if c.confidence is not None]
